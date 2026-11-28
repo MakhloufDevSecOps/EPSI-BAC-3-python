@@ -3,7 +3,9 @@
 Règles :
 - une fonction = une requête SQL (ou presque) ;
 - requêtes TOUJOURS paramétrées avec ? (jamais de f-string dans du SQL) ;
-- aucune règle métier ici (ce module ne décide pas si une vente est autorisée).
+- aucune règle métier ici (ce module ne décide pas si une vente est autorisée) ;
+- AUCUNE fonction de ce module ne fait commit() : c'est metier.py qui décide quand une
+  opération est terminée et la valide (commit) ou l'annule (rollback).
 """
 import sqlite3
 
@@ -26,13 +28,13 @@ def initialiser_base(connexion):
 
 
 def vider_tables(connexion):
-    """Supprime toutes les ventes puis tous les produits (pourquoi dans cet ordre ?)."""
+    """Supprime toutes les ventes puis tous les produits (pourquoi dans cet ordre ?). Pas de commit()."""
     # TODO (étape 5)
     raise NotImplementedError
 
 
 def inserer_produit(connexion, produit):
-    """Insère un produit (dict propre issu de valider_produit). Retourne l'id créé."""
+    """Insère un produit (dict propre issu de valider_produit). Retourne l'id créé. Pas de commit()."""
     # TODO (étape 5)
     raise NotImplementedError
 
@@ -50,19 +52,25 @@ def trouver_par_reference(connexion, reference):
 
 
 def rechercher_produits(connexion, mot_cle):
-    """Produits dont le nom OU la catégorie contient mot_cle (LIKE)."""
+    """Produits dont le nom OU la catégorie contient mot_cle, triés par nom.
+
+    La recherche doit ignorer la casse, y COMPRIS pour les lettres accentuées :
+    "écran", "ÉCRAN" et "Écran" doivent trouver les mêmes produits.
+    Piège : LIKE de SQLite n'ignore la casse que pour les lettres sans accent.
+    Piste : récupérer les produits puis filtrer en Python avec .casefold().
+    """
     # TODO (étape 5)
     raise NotImplementedError
 
 
 def modifier_quantite(connexion, produit_id, quantite):
-    """Met à jour le stock d'un produit. NE FAIT PAS commit() (c'est le métier qui décide)."""
+    """Met à jour le stock d'un produit. Pas de commit()."""
     # TODO (étape 6)
     raise NotImplementedError
 
 
 def inserer_vente(connexion, produit_id, date_vente, quantite, prix_unitaire):
-    """Insère une vente. NE FAIT PAS commit()."""
+    """Insère une vente. Pas de commit()."""
     # TODO (étape 6)
     raise NotImplementedError
 
@@ -87,12 +95,12 @@ def valeur_stock(connexion):
 
 # ---------------------------------------------------------------- BONUS
 def modifier_prix(connexion, reference, prix):
-    """BONUS – Modifie le prix. Retourne le nombre de lignes modifiées (rowcount)."""
+    """BONUS – Modifie le prix. Retourne le nombre de lignes modifiées (rowcount). Pas de commit()."""
     raise NotImplementedError
 
 
 def supprimer_produit(connexion, reference):
-    """BONUS – Supprime un produit. Retourne le nombre de lignes supprimées."""
+    """BONUS – Supprime un produit. Retourne le nombre de lignes supprimées. Pas de commit()."""
     raise NotImplementedError
 
 

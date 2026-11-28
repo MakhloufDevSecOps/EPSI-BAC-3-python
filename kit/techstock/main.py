@@ -1,8 +1,14 @@
 """Couche PRÉSENTATION – menu en ligne de commande.
 
 Règles : pas de SQL ici, pas de règle de gestion. On appelle metier (et les lectures de
-database), on affiche, et on attrape les erreurs pour que l'application ne plante jamais.
+database), on affiche, et on attrape les erreurs. Une fois le code écrit, AUCUNE saisie
+ne doit faire planter l'application.
+
+Remarque : tant que get_connexion() et initialiser_base() ne sont pas écrites (étape 5),
+lancer ce fichier s'arrête sur NotImplementedError. C'est normal.
 """
+import sqlite3
+
 import database
 import metier
 from metier import ErreurMetier
@@ -11,6 +17,12 @@ from metier import ErreurMetier
 def afficher_produits(produits):
     """Affiche une liste de produits sous forme de tableau aligné (f-strings)."""
     # TODO (étape 8) – ex. f"{p['reference']:<8}{p['nom']:<30}{p['prix']:>9.2f}"
+    raise NotImplementedError
+
+
+def saisir_entier(message):
+    """Redemande la saisie tant que l'utilisateur ne tape pas un nombre entier."""
+    # TODO (étape 8) – boucle while + try / except ValueError autour de int(input(...))
     raise NotImplementedError
 
 
@@ -24,6 +36,7 @@ def menu():
 5. Alertes de stock
 6. Statistiques
 0. Quitter""")
+    # BONUS : ajoutez une ligne de menu (et un elif ci-dessous) par fonctionnalité bonus réalisée.
     return input("Votre choix : ").strip()
 
 
@@ -34,13 +47,13 @@ def main():
         choix = menu()
         try:
             if choix == "1":
-                pass  # TODO : vider les tables, importer, afficher le bilan (importés / rejetés)
+                pass  # TODO : metier.reinitialiser_et_importer, puis afficher le bilan (importés / rejetés)
             elif choix == "2":
                 pass  # TODO
             elif choix == "3":
                 pass  # TODO
             elif choix == "4":
-                pass  # TODO : saisir référence et quantité, appeler metier.enregistrer_vente
+                pass  # TODO : saisir la référence, la quantité avec saisir_entier, appeler metier.enregistrer_vente
             elif choix == "5":
                 pass  # TODO
             elif choix == "6":
@@ -49,10 +62,13 @@ def main():
                 break
             else:
                 print("Choix invalide.")
-        except ValueError:
-            print("Erreur : veuillez saisir un nombre entier.")
         except (ErreurMetier, FileNotFoundError) as e:
             print(f"Erreur : {e}")
+        except UnicodeDecodeError:
+            print("Erreur : un fichier CSV n'est pas encodé en UTF-8.")
+        except sqlite3.Error as e:
+            connexion.rollback()
+            print(f"Erreur de base de données : {e}")
     connexion.close()
     print("Au revoir !")
 

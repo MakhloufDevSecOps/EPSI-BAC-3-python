@@ -23,6 +23,8 @@ def convertir_prix(valeur):
     "19.90" -> 19.9   |   "7,50" -> 7.5
     "" -> ErreurValidation("prix manquant")
     "abc" -> ErreurValidation   |   "-3" -> ErreurValidation
+    Piège : float("nan") et float("inf") ne lèvent PAS d'erreur en Python, mais ce ne
+    sont pas des prix (indice : math.isfinite).
     """
     # TODO (étape 4)
     raise NotImplementedError
@@ -62,9 +64,11 @@ def valider_produit(ligne):
 # ---------------------------------------------------------------- BONUS (étape 6)
 def valider_date(valeur):
     """BONUS – Vérifie le format AAAA-MM-JJ (datetime.strptime). Retourne la date (str)."""
+    # TODO (étape 6, bonus)
     raise NotImplementedError
 
 
 def valider_vente(ligne):
     """BONUS – Valide une ligne de ventes.csv -> {"date", "reference", "quantite" (int >= 1)}."""
+    # TODO (étape 6, bonus)
     raise NotImplementedError

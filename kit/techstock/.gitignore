@@ -8,8 +8,9 @@ venv/
 # Base de données générée (recréée par le script)
 *.db
 
-# Exports générés
-exports/
+# Exports générés (le dossier est gardé grâce à .gitkeep)
+exports/*
+!exports/.gitkeep
 
 # Éditeurs / OS
 .vscode/
