@@ -10,6 +10,7 @@ Programme Python qui lit un fichier CSV de livres, écarte les lignes incorrecte
 |---|---|
 | [`Mini-projet_Bibliotheque.pdf`](Mini-projet_Bibliotheque.pdf) | L'énoncé : introduction, instructions, contraintes techniques, résultat attendu, livrables |
 | [`livres.csv`](livres.csv) | Les données à traiter (séparateur `;`) |
+| [`TP de base/`](TP%20de%20base/) | Les TP des séances précédentes et l'installation de SQLite Studio |
 
 ## Pour commencer
 
