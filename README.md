@@ -1,25 +1,20 @@
-# TechStock – Projet Back-End Python (TD de 6 h)
+# Mini-projet Python : gestion d'une bibliothèque
 
 **Développement en Python** · BAC+3 TC ASRBD + CDA · EPSI TLS · 2026/2027 · Enseignant : Mohamed MAKHLOUF
 
-Vous allez développer, en deux demi-journées de 3 h, l'application Back-End d'une boutique informatique : import et validation de fichiers CSV, base SQLite, règles de gestion (ventes, stock, alertes), statistiques, menu en ligne de commande et tests `pytest`, accompagnés par quatre agents IA.
-
-## Par où commencer
-
-1. Lisez la **feuille de route** (pages 4-5) du support : [`TechStock_Support_Etudiant.pdf`](TechStock_Support_Etudiant.pdf).
-2. **Avant le jour 1**, faites l'installation décrite dans [`kit/AVANT_LE_JOUR_1.md`](kit/AVANT_LE_JOUR_1.md) (30 min).
-3. Au début du TD, créez **votre propre dépôt** à partir du dossier [`kit/techstock/`](kit/techstock/) (section 3.8 du support).
+Programme Python qui lit un fichier CSV de livres, écarte les lignes incorrectes, enregistre les livres dans une base SQLite, calcule des statistiques et exporte la liste des livres disponibles.
 
 ## Contenu
 
-| Élément | Rôle |
+| Fichier | Rôle |
 |---|---|
-| `TechStock_Support_Etudiant.pdf` | Le support : feuille de route, cours, 10 étapes, planning, agents IA, tests, livrables |
-| `kit/AVANT_LE_JOUR_1.md` | Installation à faire chez vous |
-| `kit/techstock/` | Le projet de départ : données CSV, squelettes des fonctions, tests d'exemple |
-| `kit/agents/` | Les prompts système des 4 agents IA (Product Owner, Tech Lead, Développeur, Testeur QA) |
-| `kit/rapport_modele.md` | Le plan du rapport à rendre |
+| [`Mini-projet_Bibliotheque.pdf`](Mini-projet_Bibliotheque.pdf) | L'énoncé : introduction, instructions, contraintes techniques, résultat attendu, livrables |
+| [`livres.csv`](livres.csv) | Les données à traiter (séparateur `;`) |
 
-## Règle du jeu
+## Pour commencer
 
-Au moins **80 % du code** est écrit par votre équipe. Les agents IA expliquent, questionnent et relisent : ils ne codent pas le projet à votre place. Vous devez pouvoir expliquer et modifier sans IA chaque ligne de votre dépôt.
+1. Téléchargez ce dépôt : bouton vert **Code** puis **Download ZIP**.
+2. Lisez l'énoncé.
+3. Créez **votre propre dépôt** pour votre équipe et travaillez-y : ne modifiez pas ce dépôt.
+
+Python 3.10 ou plus suffit : les modules `csv` et `sqlite3` sont fournis avec Python.

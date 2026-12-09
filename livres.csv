@@ -1,0 +1,19 @@
+id;titre;auteur;annee;genre;disponible
+1;Le Petit Prince;Antoine de Saint-Exupéry;1943;Roman;oui
+2;1984;George Orwell;1949;Science-fiction;oui
+3;L'Étranger;Albert Camus;1942;Roman;non
+4;Dune;Frank Herbert;1965;Science-fiction;oui
+5;Les Misérables;Victor Hugo;1862;Roman;oui
+6;Fondation;Isaac Asimov;1951;Science-fiction;non
+7;Harry Potter à l'école des sorciers;J.K. Rowling;1997;Fantastique;oui
+8;Le Seigneur des anneaux;J.R.R. Tolkien;1954;Fantastique;oui
+9;;Inconnu;2001;Roman;oui
+10;Germinal;Émile Zola;abc;Roman;oui
+11;Le Hobbit;J.R.R. Tolkien;1937;Fantastique;non
+12;Sapiens;Yuval Noah Harari;2011;Essai;oui
+13;Clean Code;Robert C. Martin;;Informatique;oui
+14;Apprendre Python;Mark Lutz;2013;Informatique;oui
+15;Madame Bovary;Gustave Flaubert;1857;Roman;oui
+16;Le Rouge et le Noir;Stendhal;1830;Roman;non
+17;Neuromancien;William Gibson;1984;Science-fiction;oui
+18;Python pour les nuls;John Paul Mueller;2019;Informatique;non
